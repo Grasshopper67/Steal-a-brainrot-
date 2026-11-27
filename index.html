@@ -8,15 +8,21 @@ h3{margin:0 0 8px;font-size:14px}p{font-size:11px;color:#667365;line-height:1.4}
 #hint{position:fixed;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);background:#fffde9ed;padding:9px 14px;border-radius:10px;font-size:11px;font-weight:bold;white-space:nowrap}
 #toast,#prompt{position:fixed;z-index:8;left:50%;transform:translateX(-50%);padding:10px 15px;border-radius:10px;font-weight:bold;font-size:12px}#toast{top:75px;background:#263629;color:white;opacity:0;transition:opacity .2s}#prompt{top:52%;background:#263629e8;color:white;display:none}
 @media(max-width:650px){#shop{width:175px}#side{width:175px;top:auto;bottom:54px;right:8px}.panel{padding:8px}#hint{font-size:9px;white-space:normal;text-align:center;max-width:95vw}}
-</style></head><body><div id="game"></div>
+</style><script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head><body><div id="game"></div>
 <div id="brand" class="panel">🧠 Steal the Brainrots 3D</div>
 <div id="stats" class="panel"><div class="stat">COINS<span id="coins">150</span></div><div class="stat">COLLECTION<span id="count">0 / 8</span></div><div class="stat">INCOME/SEC<span id="income">0</span></div></div>
 <div id="shop" class="panel"><h3>🛒 Brainrot Market</h3><p>Buy goofy collectibles. Each one earns coins for your base.</p><div id="shopitems"></div><h3>🏠 Your Base</h3><div id="owned"></div></div>
 <div id="side" class="panel"><h3>🕵️ Rival Bases</h3><p>Walk up to a rival's display and press <b>E</b> to steal their character. Bring it back to your green base pad!</p><div id="rivals"></div><hr style="border:0;border-top:1px solid #e6e1cf"><button id="save" style="width:100%">Save Game</button><button id="reset" style="width:100%;margin-top:6px;background:#88745f">Reset</button></div>
 <div id="hint">WASD move · Shift sprint · Hold RIGHT CLICK + drag to look · E interact</div><div id="toast"></div><div id="prompt"></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const $=id=>document.getElementById(id),KEY='brainrot3d_save_v1';
 const types=[
 {id:'coffee',name:'Cappuccino Bandito',emoji:'☕',color:0xb87949,rate:3,price:45},
